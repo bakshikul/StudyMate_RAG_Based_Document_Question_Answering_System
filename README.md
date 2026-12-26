@@ -59,50 +59,6 @@ The application follows a Retrieval-Augmented Generation workflow consisting of 
 6. The language model generates a response based on the provided context.
 7. The answer is displayed in the Streamlit application.
 
-### RAG Workflow
-
-\`\`\`text
-       PDF Document
-             |
-             v
-       PyPDFLoader
-             |
-             v
-      Text Extraction
-             |
-             v
-    Text Chunking
-             |
-             v
-    Hugging Face Embeddings
-             |
-             v
-         ChromaDB
-             |
-             |
-      User Question
-             |
-             v
-      MMR Retriever
-             |
-             v
-    Relevant Document Chunks
-             |
-             v
-     Context + Question
-             |
-             v
-         TinyLlama
-             |
-             v
-      Generated Answer
-             |
-             v
-      Streamlit Interface
-\`\`\`
-
----
-
 ## 📂 Project Structure
 
 \`\`\`text
