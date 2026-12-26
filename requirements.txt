@@ -1,0 +1,90 @@
+
+# ==============================
+# LANGCHAIN CORE
+# ==============================
+langchain
+langchain-core
+langchain-community
+langchain-classic
+langchain-text-splitters
+
+# ==============================
+# LANGCHAIN MODEL INTEGRATIONS
+# ==============================
+langchain-openai
+langchain-mistralai
+langchain-huggingface
+langchain-chroma
+
+# ==============================
+# HUGGING FACE ECOSYSTEM
+# ==============================
+transformers
+sentence-transformers
+huggingface-hub
+tokenizers
+datasets
+accelerate
+safetensors
+evaluate
+peft
+trl
+bitsandbytes
+diffusers
+
+# ==============================
+# VECTOR DATABASE
+# ==============================
+chromadb
+
+# ==============================
+# AI PROVIDERS
+# ==============================
+openai
+mistralai
+
+# ==============================
+# DOCUMENT LOADERS
+# ==============================
+pypdf
+pymupdf
+python-docx
+unstructured
+beautifulsoup4
+python-pptx
+
+# ==============================
+# MACHINE LEARNING
+# ==============================
+torch
+torchvision
+torchaudio
+scikit-learn
+numpy
+pandas
+scipy
+
+# ==============================
+# UTILITIES
+# ==============================
+python-dotenv
+pydantic
+tiktoken
+tqdm
+requests
+httpx
+
+# ==============================
+# API AND FRONTEND
+# ==============================
+fastapi
+uvicorn
+streamlit
+gradio
+
+# ==============================
+# NOTEBOOKS
+# ==============================
+jupyter
+ipykernel
+arxiv==1.4.8

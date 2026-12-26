@@ -1,0 +1,31 @@
+# Artificial Intelligence and Machine Learning
+
+Artificial Intelligence (AI) is a branch of computer science that focuses on developing machines capable of performing tasks that typically require human intelligence. These tasks include problem-solving, decision-making, understanding natural language, recognizing images, and learning from experience.
+
+Machine Learning (ML) is a subset of Artificial Intelligence that enables computers to learn patterns from data without being explicitly programmed for every task. Machine learning algorithms use historical data to make predictions and improve their performance over time.
+
+There are three major types of Machine Learning:
+
+1. Supervised Learning: The model is trained using labeled datasets. Examples include spam detection, house price prediction, and disease prediction.
+
+2. Unsupervised Learning: The model works with unlabeled data and identifies hidden patterns or groups. Examples include customer segmentation and clustering.
+
+3. Reinforcement Learning: An agent learns by interacting with an environment and receiving rewards or penalties for its actions. It is commonly used in robotics, gaming, and autonomous systems.
+
+Deep Learning is a specialized area of Machine Learning that uses artificial neural networks with multiple layers. It is particularly useful for image recognition, speech processing, natural language processing, and autonomous driving.
+
+Natural Language Processing (NLP) enables computers to understand, interpret, and generate human language. Common NLP applications include chatbots, sentiment analysis, language translation, text summarization, and question-answering systems.
+
+Retrieval-Augmented Generation (RAG) is an AI architecture that combines information retrieval with generative AI. Instead of relying only on information learned during training, a RAG system retrieves relevant information from external documents and provides that information to a Large Language Model (LLM) to generate more accurate and context-aware responses.
+
+A typical RAG pipeline consists of document loading, text splitting, embedding generation, vector database storage, retrieval, and response generation.
+
+Embeddings are numerical representations of text that capture semantic meaning. They allow computers to identify similarities between sentences and documents. Popular embedding models include Sentence Transformers and models available through Hugging Face.
+
+A vector database stores and searches numerical embeddings efficiently. ChromaDB is a popular open-source vector database that can be used in RAG applications.
+
+Large Language Models (LLMs) are advanced AI models trained on large amounts of text data. They can perform tasks such as text generation, summarization, translation, reasoning, and question answering. Examples include GPT models from OpenAI and Mistral models from Mistral AI.
+
+RAG applications are useful in education, healthcare, customer support, research, and business because they allow users to ask questions and receive answers based on specific documents.
+
+In conclusion, Artificial Intelligence, Machine Learning, Deep Learning, NLP, and RAG are important technologies shaping modern software development. Understanding these concepts provides a strong foundation for developing intelligent applications.
