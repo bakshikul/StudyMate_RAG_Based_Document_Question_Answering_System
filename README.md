@@ -1,220 +1,174 @@
-# 📚 StudyMate_RAG_Based_Document_Question_Answering_System
+# 📚 StudyMate – RAG-Based Document Question Answering System
 
-**StudyMate** is a Retrieval-Augmented Generation (RAG) based document question-answering application that allows users to upload PDF documents and interact with their content using natural language.
+StudyMate is a Python-based application that lets you upload PDF documents and ask questions about their content. It uses Retrieval-Augmented Generation (RAG) to find relevant information from a document and generate answers based on the retrieved content.
 
-The application retrieves relevant information from uploaded documents and uses a Large Language Model (LLM) to generate accurate, context-aware responses. Instead of relying on general knowledge, the system is designed to answer questions using the information available in the uploaded document.
-
----
+I built this project to understand how RAG works in practice, from loading and processing documents to generating embeddings, retrieving relevant information, and passing the context to a language model.
 
 ## 🚀 Features
 
-- **PDF Document Upload:** Upload PDF files and interact with their content.
-- **Document Processing:** Extracts text from PDFs using PyPDFLoader.
-- **Text Chunking:** Splits documents into smaller chunks using RecursiveCharacterTextSplitter.
-- **Text Embeddings:** Converts text chunks into numerical vector representations using Hugging Face embeddings.
-- **Vector Database:** Stores and retrieves document embeddings using ChromaDB.
-- **Semantic Search:** Retrieves relevant document passages using Maximum Marginal Relevance (MMR).
-- **AI-Powered Responses:** Uses TinyLlama to generate context-aware answers.
-- **Interactive Chat Interface:** Ask questions and receive responses through a Streamlit interface.
-- **Context-Based Answering:** Instructs the model to answer only from the retrieved document context.
-- **Conversation Management:** Maintains chat history and provides an option to clear the conversation.
+- **PDF Upload:** Upload PDF documents directly through the application.
+- **Text Extraction:** Extract document content using PyPDFLoader.
+- **Text Chunking:** Split large documents into smaller chunks for efficient retrieval.
+- **Embeddings:** Convert text into vector representations using Hugging Face embeddings.
+- **Vector Database:** Store and retrieve document embeddings using ChromaDB.
+- **Semantic Retrieval:** Find relevant passages using Maximum Marginal Relevance (MMR).
+- **AI-Powered Answers:** Generate context-based responses using TinyLlama.
+- **Interactive Chat:** Ask multiple questions through a Streamlit interface.
+- **Chat Management:** Clear the conversation whenever needed.
+- **Context-Based Responses:** The model is instructed not to use information outside the retrieved document context.
 
----
+## 🛠️ Tech Stack
 
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
+| Technology | Usage |
 |---|---|
-| Python | Core programming language |
-| Streamlit | Web application interface |
-| LangChain | RAG application framework |
-| ChromaDB | Vector database |
+| Python | Application development |
+| LangChain | RAG pipeline |
+| Streamlit | User interface |
+| ChromaDB | Vector storage |
 | Hugging Face | Embeddings and model integration |
-| TinyLlama | Language model for answer generation |
-| PyPDFLoader | PDF document loading |
-| Sentence Transformers | Text embedding models |
-| RecursiveCharacterTextSplitter | Document chunking |
+| TinyLlama | Answer generation |
+| PyPDFLoader | PDF processing |
+| Sentence Transformers | Text embeddings |
 
----
+## 🧠 How It Works
 
-## 🧠 Understanding the RAG Architecture
+The project follows a Retrieval-Augmented Generation workflow.
 
-The application follows a Retrieval-Augmented Generation workflow consisting of two major stages.
+**1. Document Processing**
 
-### 1. Document Processing and Indexing
+1. Upload a PDF document.
+2. Extract its text using PyPDFLoader.
+3. Split the extracted text into smaller chunks.
+4. Generate embeddings using Hugging Face.
+5. Store the embeddings in ChromaDB.
 
-1. The user uploads a PDF document.
-2. PyPDFLoader extracts the document's text.
-3. RecursiveCharacterTextSplitter divides the text into smaller chunks.
-4. Hugging Face embeddings convert the chunks into vector representations.
-5. ChromaDB stores the vectors for efficient retrieval.
+**2. Question Answering**
 
-### 2. Question Answering and Retrieval
-
-1. The user enters a question through the Streamlit chat interface.
+1. Enter a question in the chat interface.
 2. The retriever searches for relevant document passages.
-3. Maximum Marginal Relevance (MMR) retrieves relevant and diverse chunks.
-4. Retrieved passages are combined into a context.
+3. MMR retrieves relevant and diverse chunks.
+4. The retrieved passages are combined into context.
 5. The context and question are passed to TinyLlama.
-6. The language model generates a response based on the provided context.
-7. The answer is displayed in the Streamlit application.
+6. The model generates an answer using the provided context.
+7. The answer appears in the Streamlit interface.
 
 ## 📂 Project Structure
 
-\`\`\`text
-StudyMate_RAG_Based_Document_Question_Answering_System/
-│
-├── app.py                 # Streamlit web application
-│
-├── main.py                # Command-line RAG implementation
-│
-├── create_database.py    # Creates the ChromaDB vector database
-│
-├── requirements.txt      # Python dependencies
-│
-├── Chroma_DB/             # Generated vector database
-│
-├── .env                   # Environment variables (not uploaded)
-│
-├── .gitignore             # Git ignored files
-│
-└── README.md              # Project documentation
-\`\`\`
+The repository contains the following files:
 
----
+- `app.py` – Main Streamlit application with PDF upload, document processing, retrieval, and chat functionality.
+- `main.py` – Command-line implementation of the RAG pipeline.
+- `create_database.py` – Loads a PDF, generates embeddings, and creates a persistent ChromaDB database.
+- `requirements.txt` – Python dependencies required by the project.
+- `Chroma_DB/` – Generated vector database when using the database creation script.
+- `.env` – Local environment configuration; not included in version control.
+- `.gitignore` – Specifies files and folders Git should ignore.
+- `README.md` – Project documentation.
 
 ## ⚙️ Installation and Setup
 
-Follow these steps to run StudyMate locally.
+Follow these steps to run the project on your computer.
 
-### Step 1: Clone the Repository
+**Step 1: Clone the repository**
 
-\`\`\`bash
-git clone https://github.com/YOUR-USERNAME/StudyMate_RAG_Based_Document_Question_Answering_System.git
-\`\`\`
+    git clone https://github.com/bakshikul/StudyMate_RAG_Based_Document_Question_Answering_System.git
 
-### Step 2: Navigate to the Project Directory
+**Step 2: Open the project directory**
 
-\`\`\`bash
-cd StudyMate_RAG_Based_Document_Question_Answering_System
-\`\`\`
+    cd StudyMate_RAG_Based_Document_Question_Answering_System
 
-### Step 3: Create a Virtual Environment
+**Step 3: Create a virtual environment**
 
-\`\`\`bash
-python -m venv venv
-\`\`\`
+    python -m venv venv
 
-Activate the environment:
+Activate it on Windows:
 
-**Windows:**
+    venv\Scripts\activate
 
-\`\`\`bash
-venv\\Scripts\\activate
-\`\`\`
+**Step 4: Install the required dependencies**
 
-**Linux / macOS:**
+    pip install -r requirements.txt
 
-\`\`\`bash
-source venv/bin/activate
-\`\`\`
+**Step 5: Start the application**
 
-### Step 4: Install Dependencies
-
-\`\`\`bash
-pip install -r requirements.txt
-\`\`\`
-
-### Step 5: Run the Application
-
-\`\`\`bash
-streamlit run app.py
-\`\`\`
+    streamlit run app.py
 
 The application will open in your browser.
 
-**Note:** The first run may take some time because the Hugging Face embedding model and TinyLlama model need to be downloaded and loaded.
+**Note:** On the first run, Hugging Face may download the embedding model and TinyLlama model. This can take some time depending on your internet connection and system resources.
 
----
+## 💬 Using the Application
 
-## 💬 How to Use StudyMate
+1. Run the Streamlit application.
+2. Upload a PDF using the sidebar.
+3. Wait for the document to be processed.
+4. Enter a question in the chat box.
+5. Read the generated response.
+6. Continue asking questions about the uploaded document.
 
-1. Launch the Streamlit application.
-2. Upload a PDF document using the sidebar.
-3. Wait for the document processing and embedding generation to complete.
-4. Enter your question in the chat input.
-5. Receive an AI-generated answer based on your uploaded document.
-6. Ask additional questions to explore the document.
-7. Use the Clear Conversation option to reset the chat history.
+Some example questions:
 
-### Example Questions
-
-- Summarize the main idea of the document.
+- Summarize the main idea of this document.
 - Explain the important concepts.
 - What are the key points discussed?
 - Explain a particular topic in simple language.
-- What does the document say about a specific concept?
-
----
 
 ## ⚡ RAG Configuration
 
-The application uses the following document-processing and retrieval configuration:
+The following settings are used in the current Streamlit implementation:
 
-| Parameter | Value |
+| Parameter | Configuration |
 |---|---|
-| Chunk Size | 1000 characters |
-| Chunk Overlap | 200 characters |
-| Retrieval Method | Maximum Marginal Relevance (MMR) |
-| Number of Retrieved Passages | 4 (default, configurable) |
+| Chunk Size | 1000 |
+| Chunk Overlap | 200 |
+| Retrieval Method | MMR |
+| Retrieved Passages (k) | 4 by default |
 | Fetch K | 10 |
 | Lambda Multiplier | 0.5 |
 | Language Model | TinyLlama 1.1B Chat |
 | Vector Database | ChromaDB |
 
-The number of retrieved passages can be adjusted through the Streamlit sidebar.
+The number of retrieved passages can also be adjusted using the sidebar slider.
 
----
+## 📌 Additional Scripts
 
-## 🔍 Additional Implementation
+Apart from the Streamlit application, the project includes two scripts for understanding the individual stages of a RAG pipeline.
 
-The project also includes separate scripts for experimenting with the RAG pipeline:
+**create_database.py**
 
-- **create_database.py:** Demonstrates PDF loading, text splitting, embedding generation, and persistent ChromaDB storage.
-- **main.py:** Implements a command-line document question-answering workflow using an existing ChromaDB database.
-- **app.py:** Provides the complete interactive Streamlit application.
+Handles PDF loading, text splitting, embedding generation, and persistent storage in ChromaDB.
 
-**Note:** The command-line scripts are separate from the main Streamlit workflow. The PDF path in `create_database.py` should be updated to match your local environment before execution.
+**main.py**
 
----
+Implements a command-line question-answering system that retrieves relevant passages from an existing ChromaDB database and generates answers using TinyLlama.
+
+These scripts are separate implementations and are not required to launch the main Streamlit application.
 
 ## 🔮 Future Improvements
 
-- Support for multiple document formats such as DOCX and TXT.
-- Support for uploading multiple documents simultaneously.
-- Integration with additional LLM providers such as OpenAI and Mistral AI.
-- Displaying source documents and page references with generated answers.
-- Improved retrieval accuracy through advanced embedding and reranking techniques.
-- Chat history storage and conversation management.
-- Deployment on Streamlit Community Cloud or another hosting platform.
+Some improvements I would like to explore next:
 
----
+- Support for DOCX and TXT documents.
+- Multiple PDF uploads.
+- Integration with additional LLM providers.
+- Displaying source pages for generated answers.
+- Improving retrieval accuracy with reranking.
+- Saving chat history.
+- Deploying the application online.
 
-## 🎯 Learning Outcomes
+## 🎓 What I Learned
 
-Through this project, I gained practical experience with:
+While building this project, I gained practical experience with:
 
-- Understanding Retrieval-Augmented Generation (RAG) architecture.
+- Understanding Retrieval-Augmented Generation (RAG).
 - Working with Large Language Models (LLMs).
-- Implementing document loading and text preprocessing.
-- Generating text embeddings using Hugging Face.
-- Working with vector databases and semantic search.
-- Implementing MMR-based document retrieval.
-- Integrating LangChain components into an AI application.
-- Building interactive AI applications using Streamlit.
-- Understanding context-aware question answering.
-
----
+- Document loading and text preprocessing.
+- Text embeddings and semantic search.
+- Vector databases using ChromaDB.
+- MMR-based document retrieval.
+- Building RAG pipelines using LangChain.
+- Integrating AI models into Python applications.
+- Developing interactive applications using Streamlit.
 
 ## 👨‍💻 Author
 
@@ -222,8 +176,9 @@ Through this project, I gained practical experience with:
 
 Computer Science Engineering | Artificial Intelligence & Machine Learning
 
-GitHub: https://github.com/bakshikul
+- GitHub: [@bakshikul](https://github.com/bakshikul)
+- Project Repository: [StudyMate – RAG-Based Document Question Answering System](https://github.com/bakshikul/StudyMate_RAG_Based_Document_Question_Answering_System)
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+If you find this project useful or interesting, feel free to explore the repository and leave a ⭐!
