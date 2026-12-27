@@ -177,7 +177,6 @@ While building this project, I gained practical experience with:
 Computer Science Engineering | Artificial Intelligence & Machine Learning
 
 - GitHub: [@bakshikul](https://github.com/bakshikul)
-- Live Demo: https://studymateragbaseddocumentquestionansweringsystem-umni2cahzhrvw.streamlit.app/
 - Project Repository: [StudyMate – RAG-Based Document Question Answering System](https://github.com/bakshikul/StudyMate_RAG_Based_Document_Question_Answering_System)
 
 ---
